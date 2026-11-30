@@ -17,6 +17,13 @@
 примера: `03-03_libre_predely_krajnie_sluchai` (knowledge) и
 `04-02_vybor_pompy_petlya` (decision).
 
+## Где живёт сайт
+
+- Канон: GitHub Pages — https://imiron.ru/crankypanky-wiki/ (workflow `deploy.yml`).
+- Зеркало на своём хостинге: **https://wiki.crankypanky.ru/** (HestiaCP, статика,
+  деплой rsync-ом из того же workflow). Зеркало нужно для скорости в РФ и как
+  независимая от GitHub копия.
+
 ## Локально
 
 ```bash
