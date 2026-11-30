@@ -49,8 +49,8 @@ jobs:
       # Зеркало на своём хостинге: wiki.crankypanky.ru (HestiaCP, статика).
       # Ключ в секрете MIRROR_SSH_KEY ограничен на сервере rrsync-ом до
       # docroot, т.е. этим ключом больше ничего сделать нельзя.
-      # --no-perms/--omit-dir-times — потому что docroot принадлежит admin,
-      # а деплой-юзер пишет в него через группу.
+      # Docroot принадлежит wikideploy:admin, поэтому переносим -rlptD (без
+      # owner/group — деплой-юзер их менять не может) и с --delete.
       - name: Зеркало wiki.crankypanky.ru
         if: github.ref == 'refs/heads/main'
         env:
@@ -61,7 +61,7 @@ jobs:
           printf '%s\n' "$MIRROR_SSH_KEY" > ~/.ssh/mirror
           chmod 600 ~/.ssh/mirror
           ssh-keyscan -H wiki.crankypanky.ru >> ~/.ssh/known_hosts 2>/dev/null
-          rsync -rltd --delete --omit-dir-times --no-perms \
+          rsync -rlptD --delete \
             -e "ssh -i ~/.ssh/mirror -o IdentitiesOnly=yes" \
             site/ wikideploy@wiki.crankypanky.ru:/
 
