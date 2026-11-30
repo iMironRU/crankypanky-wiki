@@ -19,10 +19,12 @@
 
 ## Где живёт сайт
 
-- Канон: GitHub Pages — https://imiron.ru/crankypanky-wiki/ (workflow `deploy.yml`).
-- Зеркало на своём хостинге: **https://wiki.crankypanky.ru/** (HestiaCP, статика,
-  деплой rsync-ом из того же workflow). Зеркало нужно для скорости в РФ и как
-  независимая от GitHub копия.
+- **Канон: https://wiki.crankypanky.ru/** — свой хостинг (HestiaCP, статика,
+  деплой rsync-ом из `deploy.yml`). Адрес задан в `mkdocs.yml` через `site_url`:
+  отсюда берутся `<link rel="canonical">`, `og:url` и `sitemap.xml`.
+- Копия на GitHub Pages — https://imiron.ru/crankypanky-wiki/ (тот же workflow,
+  тот же артефакт). Отдаёт тот же HTML с canonical на канонический адрес, поэтому
+  дубля в поисковой выдаче нет; копия нужна как резерв, если хостинг недоступен.
 
 ## Локально
 

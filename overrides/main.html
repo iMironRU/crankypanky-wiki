@@ -2,6 +2,15 @@
 {#- Баннер свежести и источники карточки. Данные — из фронтматтера, который
     tools/inject_frontmatter.py инжектит из *.meta.yml; громкость баннера —
     функция данных (tools/freshness.py: banner_severity), здесь только показ. -#}
+{% block extrahead %}
+  {{ super() }}
+  {#- Канон — зеркало wiki.crankypanky.ru (site_url в mkdocs.yml). Сам
+      <link rel="canonical"> тема Material ставит сама, когда задан site_url;
+      здесь только og:url, чтобы соцсети вели на канонический адрес. -#}
+  {%- if page and page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+{% endblock %}
 {% block content %}
   {%- set m = page.meta or {} -%}
   {%- if m.banner -%}
